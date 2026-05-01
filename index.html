@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Spotify - Your favourite music is here</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <ul>
+      <li class="brand"><img src="logo.png.png" alt="Logo"> Spotify</li>
+      
+      <li class="suggestion-nav">
+        <button class="nav-suggest-btn active" data-cat="Home">Home</button>
+      </li>
+      
+      <li class="suggestion-nav">
+        <button class="nav-suggest-btn active" data-cat="About">About</button>
+      </li>
+
+      <!-- Suggestion Button Bar (insert after Home) -->
+      <li class="suggestion-nav">
+        <div class="suggest-scroller">
+          <button class="nav-suggest-btn active" data-cat="All">All</button>
+          <button class="nav-suggest-btn" data-cat="Friends">Friends</button>
+          <button class="nav-suggest-btn" data-cat="Family">Family</button>
+          <button class="nav-suggest-btn" data-cat="Party">Party</button>
+          <button class="nav-suggest-btn" data-cat="Birthday">Birthday</button>
+          <button class="nav-suggest-btn" data-cat="Anniversary">Anniversary</button>
+          <button class="nav-suggest-btn" data-cat="Depression">Depression</button>
+          <button class="nav-suggest-btn" data-cat="Game">Game Songs</button>
+          <button class="nav-suggest-btn" data-cat="Love">Love Songs</button>
+          <button class="nav-suggest-btn" data-cat="Bhagwant">Bhagwant</button>
+        </div>
+      </li>
+
+      <!-- Search -->
+      <li class="search-wrap">
+        <input id="searchInput" placeholder="Search songs..." />
+        <button id="searchBtn" title="Search">🔍</button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <main class="container">
+    <div class="left-col">
+      <h2>Best Music</h2>
+      <div class="playlist" id="playlist"></div>
+    </div>
+
+    <div class="right-col">
+      <!-- Use local uploaded image for banner -->
+      <div class="banner" style="background-image: url('/mnt/data/ff767ae1-ae63-471c-aec7-08aada2c840f.png')"></div>
+    </div>
+  </main>
+
+  <!-- BOTTOM PLAYER (sticky) -->
+  <div class="bottom">
+    <div class="progress-row">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progress" min="0" max="100" value="0" />
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <!-- decorative image (optional) -->
+      <img src="/mnt/data/1bda77b5-56e5-4240-a261-bf8ea4d47b1a.png" class="control-deco" alt="decor">
+
+      <button id="prevBtn" class="btn" title="Previous">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6v12l8.5-6zM20 6v12h-2V6z" fill="currentColor"/></svg>
+      </button>
+
+      <!-- play button with both icons layered for smooth toggle -->
+      <button id="playBtn" class="btn play" title="Play / Pause" aria-pressed="false">
+        <svg class="icon icon-play" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d="M8 5v14l11-7z" fill="currentColor"/>
+        </svg>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <button id="nextBtn" class="btn" title="Next">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M16 6v12l-8.5-6zM6 6v12H4V6z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <audio id="audio"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
